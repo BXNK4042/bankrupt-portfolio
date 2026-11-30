@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react"
 import { Dock, DockIcon } from "@/components/ui/dock"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { portfolio } from "@/data/portfolio"
+import codeMark from "@/assets/code-mark.png"
 
 const links = [
   { href: "#top", label: portfolio.name, icon: House },
@@ -27,7 +28,25 @@ function Navbar() {
   )
 
   return (
-    <header className="fixed inset-x-0 bottom-4 z-50 px-3">
+    <>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center px-4 sm:px-6">
+        <a
+          href="#top"
+          className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <img
+            src={codeMark}
+            alt=""
+            width={275}
+            height={150}
+            className="h-8 w-auto"
+          />
+          <span className="text-sm font-semibold tracking-tight">bankrupt-portfolio</span>
+        </a>
+      </div>
+    </header>
+    <div className="fixed inset-x-0 bottom-4 z-50 px-3">
       <nav aria-label="Primary" className="flex justify-center">
         <Dock
           disableMagnification={reduceMotion}
@@ -54,7 +73,8 @@ function Navbar() {
           })}
         </Dock>
       </nav>
-    </header>
+    </div>
+    </>
   )
 }
 
