@@ -56,7 +56,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
+    scroll-padding-bottom: 6rem;
   }
 
   body {

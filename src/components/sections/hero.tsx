@@ -1,14 +1,39 @@
 import { Mail, MapPin } from "lucide-react"
+import { useSyncExternalStore } from "react"
 import { GithubIcon } from "@/components/icons/github"
 import { Button } from "@/components/ui/button"
+import { FlickeringGrid } from "@/components/ui/flickering-grid"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { portfolio } from "@/data/portfolio"
 
+function subscribeToReducedMotion(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+
 function Hero() {
   const { contact } = portfolio
+  const reduceMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  )
 
   return (
-    <section id="top" className="mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-24 sm:pb-12">
+    <section id="top" className="relative overflow-hidden">
+      {reduceMotion ? null : (
+        <FlickeringGrid
+          aria-hidden="true"
+          className="absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_at_center,white,transparent_75%)]"
+          squareSize={4}
+          gridGap={6}
+          color="#2563EB"
+          maxOpacity={0.4}
+          flickerChance={0.12}
+        />
+      )}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-24 sm:pb-12">
         <p className="text-sm font-medium text-primary">{portfolio.nickname}</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
           {portfolio.name}
@@ -55,6 +80,7 @@ function Hero() {
             </Tooltip>
           </div>
         </div>
+      </div>
     </section>
   )
 }

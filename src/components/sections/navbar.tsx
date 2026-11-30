@@ -1,81 +1,59 @@
-import { Menu } from "lucide-react"
-import { useState } from "react"
+import { Briefcase, FolderGit2, House, Mail, User, Wrench } from "lucide-react"
+import { useSyncExternalStore } from "react"
+import { Dock, DockIcon } from "@/components/ui/dock"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { portfolio } from "@/data/portfolio"
-import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "#top", label: portfolio.name, icon: House },
+  { href: "#about", label: "About", icon: User },
+  { href: "#experience", label: "Experience", icon: Briefcase },
+  { href: "#projects", label: "Projects", icon: FolderGit2 },
+  { href: "#skills", label: "Skills", icon: Wrench },
+  { href: "#contact", label: "Contact", icon: Mail },
 ]
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-1">
-      {links.map((link) => (
-        <li key={link.href}>
-          <a
-            href={link.href}
-            onClick={onNavigate}
-            className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
+function subscribeToReducedMotion(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
 }
 
 function Navbar() {
-  const [open, setOpen] = useState(false)
+  const reduceMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a
-          href="#top"
-          className="truncate text-sm font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+    <header className="fixed inset-x-0 bottom-4 z-50 px-3">
+      <nav aria-label="Primary" className="flex justify-center">
+        <Dock
+          disableMagnification={reduceMotion}
+          className="mt-0 border-border bg-background/85 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
         >
-          {portfolio.name}
-        </a>
-        <nav aria-label="Primary" className="hidden md:block">
-          <NavLinks />
-        </nav>
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="md:hidden"
-              aria-label="Open menu"
-            >
-              <Menu aria-hidden="true" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent aria-describedby="mobile-menu-description">
-            <SheetHeader>
-              <SheetTitle>{portfolio.nickname}</SheetTitle>
-              <SheetDescription id="mobile-menu-description">
-                Site sections
-              </SheetDescription>
-            </SheetHeader>
-            <nav aria-label="Mobile">
-              <NavLinks onNavigate={() => setOpen(false)} />
-            </nav>
-          </SheetContent>
-        </Sheet>
-      </div>
+          {links.map((link) => {
+            const Icon = link.icon
+            return (
+              <DockIcon key={link.href}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <a
+                      href={link.href}
+                      aria-label={link.label}
+                      className="flex size-full items-center justify-center rounded-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Icon className="size-5" aria-hidden="true" />
+                    </a>
+                  </TooltipTrigger>
+                  <TooltipContent side="top">{link.label}</TooltipContent>
+                </Tooltip>
+              </DockIcon>
+            )
+          })}
+        </Dock>
+      </nav>
     </header>
   )
 }
