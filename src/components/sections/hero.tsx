@@ -1,9 +1,10 @@
-import { Mail, MapPin } from "lucide-react"
 import { useSyncExternalStore } from "react"
-import { GithubIcon } from "@/components/icons/github"
-import { Button } from "@/components/ui/button"
+import {
+  AnimatedSpan,
+  Terminal,
+  TypingAnimation,
+} from "@/components/ui/terminal"
 import { FlickeringGrid } from "@/components/ui/flickering-grid"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { portfolio } from "@/data/portfolio"
 
 function subscribeToReducedMotion(onChange: () => void) {
@@ -11,6 +12,28 @@ function subscribeToReducedMotion(onChange: () => void) {
   media.addEventListener("change", onChange)
   return () => media.removeEventListener("change", onChange)
 }
+
+function Prompt({
+  children,
+  reduceMotion,
+}: {
+  children: string
+  reduceMotion: boolean
+}) {
+  if (reduceMotion) {
+    return <AnimatedSpan className="text-muted-foreground">{children}</AnimatedSpan>
+  }
+
+  return (
+    <TypingAnimation className="text-muted-foreground" duration={40}>
+      {children}
+    </TypingAnimation>
+  )
+}
+
+const lineClass = "whitespace-pre-wrap text-foreground"
+const linkClass =
+  "w-fit text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 function Hero() {
   const { contact } = portfolio
@@ -33,53 +56,41 @@ function Hero() {
           flickerChance={0.12}
         />
       )}
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-24 sm:pb-12">
-        <p className="text-sm font-medium text-primary">{portfolio.nickname}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-          {portfolio.name}
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-          {portfolio.title}
-        </p>
-        {portfolio.location ? (
-          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="size-4" aria-hidden="true" />
-            {portfolio.location}
-          </p>
-        ) : null}
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/90">
-          {portfolio.summary}
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button asChild size="lg">
-            <a href="#projects">View Projects</a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="#contact">Contact Me</a>
-          </Button>
-          <div className="flex gap-2">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button asChild variant="outline" size="icon" aria-label="GitHub profile">
-                  <a href={contact.github} target="_blank" rel="noopener noreferrer">
-                    <GithubIcon />
-                  </a>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>GitHub</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button asChild variant="outline" size="icon" aria-label="Send email">
-                  <a href={`mailto:${contact.email}`}>
-                    <Mail aria-hidden="true" />
-                  </a>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>{contact.email}</TooltipContent>
-            </Tooltip>
-          </div>
-        </div>
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-16 pb-28 sm:px-6 sm:pt-24">
+        <h1 className="sr-only">{portfolio.name}</h1>
+        <Terminal
+          sequence={!reduceMotion}
+          className="h-auto max-h-none w-full max-w-3xl bg-background/85 font-mono shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md"
+        >
+          <Prompt reduceMotion={reduceMotion}>$ whoami</Prompt>
+          <AnimatedSpan className={`${lineClass} text-base font-semibold sm:text-lg`}>
+            {portfolio.name}
+          </AnimatedSpan>
+          <AnimatedSpan className={lineClass}>{portfolio.title}</AnimatedSpan>
+          {portfolio.location ? (
+            <AnimatedSpan className="whitespace-pre-wrap text-muted-foreground">
+              {portfolio.location}
+            </AnimatedSpan>
+          ) : null}
+          <Prompt reduceMotion={reduceMotion}>$ cat summary.txt</Prompt>
+          <AnimatedSpan className={lineClass}>{portfolio.summary}</AnimatedSpan>
+          <Prompt reduceMotion={reduceMotion}>$ contact</Prompt>
+          <AnimatedSpan className="whitespace-pre-wrap">
+            <span className="flex flex-col gap-1">
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                GitHub
+              </a>
+              <a href={`mailto:${contact.email}`} className={linkClass}>
+                {contact.email}
+              </a>
+            </span>
+          </AnimatedSpan>
+        </Terminal>
       </div>
     </section>
   )
