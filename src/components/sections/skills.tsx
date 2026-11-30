@@ -2,6 +2,7 @@ import type { Skills } from "@/types/portfolio"
 import { Badge } from "@/components/ui/badge"
 import { Section } from "@/components/section"
 import { portfolio } from "@/data/portfolio"
+import { iconForSkill } from "@/lib/skill-icons"
 
 const labels: Record<keyof Skills, string> = {
   languages: "Languages",
@@ -20,11 +21,25 @@ function SkillsSection() {
           <div key={key}>
             <h3 className="text-sm font-semibold tracking-tight">{labels[key]}</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {items.map((item) => (
-                <li key={item}>
-                  <Badge>{item}</Badge>
-                </li>
-              ))}
+              {items.map((item) => {
+                const icon = iconForSkill(item)
+                return (
+                  <li key={item}>
+                    <Badge className="gap-1.5 py-1">
+                      {icon ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="size-3.5 shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d={icon.path} fill={`#${icon.hex}`} />
+                        </svg>
+                      ) : null}
+                      {item}
+                    </Badge>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}
