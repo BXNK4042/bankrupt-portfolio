@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Section } from "@/components/section"
 import { portfolio } from "@/data/portfolio"
-import kmitlSeal from "@/assets/kmitl.jpg"
+import kmitlSeal from "@/assets/kmitl.png"
 
 function About() {
   return (
@@ -10,13 +10,13 @@ function About() {
       <div className="mt-8 grid gap-4">
         {portfolio.education.map((item) => (
           <Card key={`${item.school}-${item.start}`}>
-            <div className="flex items-start gap-4 p-6 sm:gap-6">
+            <div className="flex items-center gap-4 p-6 sm:gap-6">
               <img
                 src={kmitlSeal}
                 alt=""
                 width={1024}
                 height={1024}
-                className="size-20 shrink-0 rounded-full object-cover sm:size-28"
+                className="size-20 shrink-0 rounded-full object-cover sm:size-32"
               />
               <div className="min-w-0 flex-1">
                 <CardHeader className="p-0">
