@@ -50,7 +50,9 @@ function Navbar() {
       <nav aria-label="Primary" className="flex justify-center">
         <Dock
           disableMagnification={reduceMotion}
-          className="mt-0 border-border bg-background/85 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
+          iconSize={48}
+          iconMagnification={64}
+          className="mt-0 h-16 border-border bg-background/85 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
         >
           {links.map((link) => {
             const Icon = link.icon
