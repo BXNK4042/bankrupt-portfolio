@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/terminal"
 import { FlickeringGrid } from "@/components/ui/flickering-grid"
 import { portfolio } from "@/data/portfolio"
+import portrait from "@/assets/parinthon.jpg"
 
 function subscribeToReducedMotion(onChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -56,11 +57,11 @@ function Hero() {
           flickerChance={0.12}
         />
       )}
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-16 pb-28 sm:px-6 sm:pt-24">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pt-16 pb-28 sm:px-6 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <h1 className="sr-only">{portfolio.name}</h1>
         <Terminal
           sequence={!reduceMotion}
-          className="h-auto max-h-none w-full max-w-3xl bg-background/85 font-mono shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md"
+          className="h-auto max-h-none w-full max-w-3xl justify-self-center bg-background/85 font-mono shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md lg:max-w-none lg:justify-self-stretch"
         >
           <Prompt reduceMotion={reduceMotion}>$ whoami</Prompt>
           <AnimatedSpan className={`${lineClass} text-base font-semibold sm:text-lg`}>
@@ -91,6 +92,15 @@ function Hero() {
             </span>
           </AnimatedSpan>
         </Terminal>
+        <img
+          src={portrait}
+          alt={`${portfolio.name} portrait`}
+          width={767}
+          height={1024}
+          fetchPriority="high"
+          decoding="async"
+          className="mx-auto w-full max-w-sm rounded-2xl border border-border object-cover shadow-[0_8px_30px_rgba(15,23,42,0.08)] lg:mx-0 lg:max-w-none"
+        />
       </div>
     </section>
   )
