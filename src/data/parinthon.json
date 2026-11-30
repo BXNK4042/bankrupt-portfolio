@@ -1,0 +1,79 @@
+{
+  "name": "Parinthon Kongthong",
+  "nickname": "Bank",
+  "title": "Computer Engineering Student · Frontend & Full-stack Developer",
+  "location": "Thailand",
+  "summary": "Third-year Computer Engineering student at KMITL Prince of Chumphon Campus. Interned as a frontend developer at SCG in 2026. Builds full-stack projects in TypeScript and Python. Seeking a software engineering co-op (Frontend, Fullstack, or AI engineering).",
+  "contact": {
+    "email": "parinthonkongthong@gmail.com",
+    "phone": "063-110-2883",
+    "github": "https://github.com/BXNK4042",
+    "website": "https://bankrupt-portfolio.vercel.app"
+  },
+  "education": [
+    {
+      "school": "King Mongkut's Institute of Technology Ladkrabang (KMITL), Prince of Chumphon Campus",
+      "degree": "B.Eng. in Computer Engineering",
+      "start": "2024",
+      "end": "Present",
+      "gpa": "3.74 / 4.00",
+      "credits": 82,
+      "coursework": [
+        "Data Structures and Algorithms",
+        "Operating Systems",
+        "Data Communications",
+        "Object-Oriented Programming",
+        "Computer Organization",
+        "Discrete Structure"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Frontend Developer Intern",
+      "company": "The Siam Cement (Thungsong) Co., Ltd. (SCG)",
+      "start": "Apr 2026",
+      "end": "Jul 2026",
+      "description": "Worked on the Next.js frontend in a team whose stack also used NestJS and Microsoft SQL Server.",
+      "tech": ["Next.js", "NestJS", "Microsoft SQL Server"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "CE50: Computer Engineering Information Portal",
+      "description": "Portal for the KMITL Prince of Chumphon CE program. Next.js with bootstrap 5.3 as frontend and FastAPI backend with JWT login, bcrypt and an admin CRUD panel. mobile layouts. Team of 4. Repo owner.",
+      "tech": ["Next.js", "React", "TypeScript", "Bootstrap", "FastAPI", "SQLite"],
+      "repo": "https://github.com/BXNK4042/ce50_v2"
+    },
+    {
+      "name": "StoreMate POS",
+      "description": "POS web app with Next.js. Shadcn UI, QR codes, Recharts charts.",
+      "highlights": [
+        "Built the web POS, the sales dashboard, and the real-time stock deduction API",
+        "Cash or PromptPay QR checkout with receipts"
+      ],
+      "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "SQLite"],
+      "repo": "https://github.com/BXNK4042/storemate_pos"
+    },
+    {
+      "name": "TESA Top Gun Rally 2026",
+      "date": "Nov 15–21, 2026",
+      "description": "Track 3, team กาแฟอยู่ไหน (TGR-ID 31), with กนกพัฒน์ โพธิ. Python selling AI agent for a live sealed-bid coffee market. Appraised lots from sample data using the market TV formula, then offered lots to Specialty, Commercial, and Instant RFQs with no manual sends. Spec filter, calendar-based stock pacing, and starting markups. Ran the 20 Nov 2026 final unattended on rules only.",
+      "tech": ["Python"]
+    }
+  ],
+  "skills": {
+    "languages": ["TypeScript", "JavaScript", "Python", "C", "SQL", "HTML", "CSS"],
+    "frameworks": ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Figma"],
+    "backendAndData": ["FastAPI", "REST APIs", "JWT authentication", "Server-sent Events", "Prisma", "SQLite", "NestJS (basics)"],
+    "tools": ["Git", "GitHub", "Docker Compose", "Vercel", "pytest", "ESP32", "MQTT"]
+  },
+  "awards": [
+    { "title": "Thailand Cyber Top Talent 2025", "detail": "Senior division, qualifying round (certificate)" },
+    { "title": "LEX 2025, KMITL PCC & SP", "detail": "PCC Rapid Chess, 3rd place" }
+  ],
+  "spokenLanguages": [
+    { "language": "Thai", "level": "Native" },
+    { "language": "English", "level": "B2 (Upper-Intermediate)" }
+  ]
+}

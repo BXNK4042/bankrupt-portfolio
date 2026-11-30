@@ -1,0 +1,60 @@
+import {
+  siC,
+  siCss,
+  siDocker,
+  siEspressif,
+  siFastapi,
+  siFigma,
+  siGit,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siJsonwebtokens,
+  siMqtt,
+  siNestjs,
+  siNextdotjs,
+  siOpenapiinitiative,
+  siPrisma,
+  siPytest,
+  siPython,
+  siReact,
+  siShadcnui,
+  siSqlite,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  type SimpleIcon,
+} from "simple-icons"
+
+const skillIcons: Record<string, SimpleIcon> = {
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  Python: siPython,
+  C: siC,
+  HTML: siHtml5,
+  CSS: siCss,
+  React: siReact,
+  "Next.js": siNextdotjs,
+  "Tailwind CSS": siTailwindcss,
+  "shadcn/ui": siShadcnui,
+  Figma: siFigma,
+  FastAPI: siFastapi,
+  "REST APIs": siOpenapiinitiative,
+  "JWT authentication": siJsonwebtokens,
+  Prisma: siPrisma,
+  SQLite: siSqlite,
+  "NestJS (basics)": siNestjs,
+  Git: siGit,
+  GitHub: siGithub,
+  "Docker Compose": siDocker,
+  Vercel: siVercel,
+  pytest: siPytest,
+  ESP32: siEspressif,
+  MQTT: siMqtt,
+}
+
+function iconForSkill(name: string) {
+  return skillIcons[name]
+}
+
+export { iconForSkill }
