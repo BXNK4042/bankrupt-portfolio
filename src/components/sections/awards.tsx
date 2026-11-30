@@ -31,8 +31,10 @@ function Awards() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-base">{item.language}</CardTitle>
-                    <CardDescription>{item.level}</CardDescription>
                   </CardHeader>
+                  <CardContent className="pt-3">
+                  <CardDescription>{item.level}</CardDescription>
+                  </CardContent>
                 </Card>
               </li>
             ))}
