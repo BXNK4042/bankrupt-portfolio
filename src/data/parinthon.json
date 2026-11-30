@@ -3,7 +3,7 @@
   "nickname": "Bank",
   "title": "Computer Engineering Student · Frontend & Full-stack Developer",
   "location": "Thailand",
-  "summary": "Third-year Computer Engineering student at KMITL Prince of Chumphon Campus. Interned as a frontend developer at SCG in 2026 (mostly Next.js). Builds full-stack projects in TypeScript and Python. Seeking a software engineering co-op (frontend, fullstack, or AI engineering).",
+  "summary": "Third-year Computer Engineering student at KMITL Prince of Chumphon Campus. Interned as a frontend developer at SCG in 2026. Builds full-stack projects in TypeScript and Python. Seeking a software engineering co-op (Frontend, Fullstack, or AI engineering).",
   "contact": {
     "email": "parinthonkongthong@gmail.com",
     "phone": "063-110-2883",
@@ -41,22 +41,16 @@
   "projects": [
     {
       "name": "CE50: Computer Engineering Information Portal",
-      "description": "Information portal for the KMITL Prince of Chumphon Computer Engineering program with news, teachers, student works, internships, class and exam schedules, rooms, and a 30-question tech career quiz.",
-      "highlights": [
-        "FastAPI backend with JWT login, bcrypt hashing, rate limiting, and an admin CRUD panel with image uploads",
-        "pytest and Node test suites, OWASP Top 10 fixes, and mobile layouts",
-        "Team of 4; repo owner who wrote all 150 commits on the default branch"
-      ],
+      "description": "Portal for the KMITL Prince of Chumphon CE program. Next.js with bootstrap 5.3 as frontend and FastAPI backend with JWT login, bcrypt and an admin CRUD panel. mobile layouts. Team of 4. Repo owner.",
       "tech": ["Next.js", "React", "TypeScript", "Bootstrap", "FastAPI", "SQLite"],
       "repo": "https://github.com/BXNK4042/ce50_v2"
     },
     {
       "name": "StoreMate POS",
-      "description": "Point-of-sale web app with user login, QR code generation, and sales charts.",
+      "description": "POS web app with Next.js. Shadcn UI, QR codes, Recharts charts.",
       "highlights": [
-        "bcrypt password hashing and JWT with jose",
-        "Recharts charts",
-        "Tests run with the Node test runner"
+        "Built the web POS, the sales dashboard, and the real-time stock deduction API",
+        "Cash or PromptPay QR checkout with receipts"
       ],
       "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "SQLite"],
       "repo": "https://github.com/BXNK4042/storemate_pos"
@@ -64,8 +58,8 @@
     {
       "name": "TESA Top Gun Rally 2026",
       "date": "Nov 15–21, 2026",
-      "description": "FastAPI service that answers questions about Chumphon robusta coffee lots with a small LLM RAG setup on local Ollama models, plus MQTT data sent into SQLite and shown on Streamlit and Next.js dashboards.",
-      "tech": ["Python", "FastAPI", "Ollama", "MQTT", "Streamlit", "Next.js"]
+      "description": "Track 3, team กาแฟอยู่ไหน (TGR-ID 31), with กนกพัฒน์ โพธิ. Python selling AI agent for a live sealed-bid coffee market. Appraised lots from sample data using the market TV formula, then offered lots to Specialty, Commercial, and Instant RFQs with no manual sends. Spec filter, calendar-based stock pacing, and starting markups. Ran the 20 Nov 2026 final unattended on rules only.",
+      "tech": ["Python"]
     }
   ],
   "skills": {
@@ -80,6 +74,6 @@
   ],
   "spokenLanguages": [
     { "language": "Thai", "level": "Native" },
-    { "language": "English", "level": "Grade A in English for Communication" }
+    { "language": "English", "level": "B2 (Upper-Intermediate)" }
   ]
 }
