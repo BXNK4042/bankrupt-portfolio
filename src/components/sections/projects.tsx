@@ -1,7 +1,8 @@
 import { GithubIcon } from "@/components/icons/github"
+import { ImageCard } from "@/components/image-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Section } from "@/components/section"
 import { portfolio } from "@/data/portfolio"
 
@@ -11,7 +12,7 @@ function Projects() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {portfolio.projects.map((project) => (
           <li key={project.name} className="flex">
-            <Card className="flex w-full flex-col">
+            <ImageCard image={project.image} title={project.name} className="flex w-full flex-col">
               <CardHeader>
                 <CardTitle>{project.name}</CardTitle>
                 {project.date ? <CardDescription>{project.date}</CardDescription> : null}
@@ -48,7 +49,7 @@ function Projects() {
                   </Button>
                 ) : null}
               </CardContent>
-            </Card>
+            </ImageCard>
           </li>
         ))}
       </ul>

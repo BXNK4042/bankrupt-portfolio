@@ -1,3 +1,4 @@
+import { ImageCard } from "@/components/image-card"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Section } from "@/components/section"
 import { portfolio } from "@/data/portfolio"
@@ -11,14 +12,14 @@ function Awards() {
           <ul className="mt-3 grid gap-3">
             {portfolio.awards.map((award) => (
               <li key={award.title}>
-                <Card>
+                <ImageCard image={award.image} title={award.title}>
                   <CardHeader>
                     <CardTitle className="text-base">{award.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="pt-3">
                     <p className="text-sm text-muted-foreground">{award.detail}</p>
                   </CardContent>
-                </Card>
+                </ImageCard>
               </li>
             ))}
           </ul>
