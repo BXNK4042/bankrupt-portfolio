@@ -1,6 +1,6 @@
 # Parinthon Kongthong — Portfolio
 
-Single-page portfolio built with Vite, React, TypeScript, Tailwind CSS, and shadcn/ui. All personal content is loaded from `src/data/parinthon.json`.
+Single-page portfolio built with Vite, React, TypeScript, Tailwind CSS, and shadcn/ui. All personal content is loaded from `src/data/parinthon.json`. Coding agents: follow [AGENTS.md](./AGENTS.md).
 
 ## Setup
 
