@@ -31,11 +31,13 @@ export interface Project {
   highlights?: string[]
   tech?: string[]
   repo?: string
+  image?: string
 }
 
 export interface Award {
   title: string
   detail: string
+  image?: string
 }
 
 export interface SpokenLanguage {
